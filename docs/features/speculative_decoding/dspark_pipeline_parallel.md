@@ -1,5 +1,35 @@
 # Experimental DSpark with pipeline parallelism
 
+## Status update: September 16, 2026
+
+DSpark was disabled on the six-GPU system after the operator reported
+intermittent problems suspected to be related to it. **A DSpark-specific root
+cause has not been established.** The published evidence does not yet include a
+controlled A/B reproduction of that report. The successful September 14 tests
+and speed measurements below remain historical results; they are not a
+long-term reliability or broad accuracy guarantee.
+
+The current measured configuration uses target-only decoding and a
+[native FP4 cache recipe](https://github.com/ressl/llm-inference-recipes/blob/main/recipes/deepseek-v4.1-flash/6x-rtx-pro-6000-blackwell/benchmarks/fp4-cache.md).
+At the same 1.8 GiB cache budget per worker, that path increases capacity from
+1.16M to 2.10M token equivalents. Two independent full 1M contexts and four
+independent 512K contexts passed synthetic recall with overlapping decode and
+zero preemptions. Context sizes include input and generated output.
+
+**That FP4 adapter explicitly rejects speculative decoding. FP4 plus DSpark is
+not qualified.** The current target-only result does not prove that DSpark
+caused the reported issues, nor does it establish a speed comparison against
+this fork: cache formats and workloads differ.
+
+Keep DSpark experimental on this topology until a reproducible case and
+controlled comparison are available. Before re-enabling it, retain the same
+prompts, sampling settings, image history and cancellation sequence for both
+runs; check long-context recall, tools/JSON, slot reuse, output quality,
+preemptions and memory headroom. Share sanitized reproduction inputs rather
+than private conversation contents or deployment logs.
+
+## September 14 implementation and qualification
+
 This fork adds a restricted DeepSeek V4.1 path to the V2 model runner. It builds
 on upstream `dsv41-optimized` at `e47aa780bccf59f59dfa2cbb18e17a10b4fe69ba`.
 The restricted six-GPU configuration completed full-model qualification on
