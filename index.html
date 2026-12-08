@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vllm</title>
+<style>
+body{max-width:54rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif;color:#24292e}
+pre{background:#f6f8fa;padding:.8rem;overflow:auto;border-radius:6px}
+code{background:#f6f8fa;padding:.1rem .25rem;border-radius:4px}
+pre code{padding:0;background:none}
+table{border-collapse:collapse;margin:1rem 0}
+td,th{border:1px solid #d0d7de;padding:.3rem .6rem}
+img{max-width:100%;vertical-align:middle}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+</head>
+<body>
+<div id="content">Loading README…</div>
+<script>
+fetch('https://raw.githubusercontent.com/ressl/vllm/dspark-pipeline-parallel/README.md')
+  .then(r => r.ok ? r.text() : Promise.reject(r.status))
+  .then(t => { document.getElementById('content').innerHTML = marked.parse(t); })
+  .catch(e => { document.getElementById('content').textContent = 'README could not be loaded: ' + e; });
+</script>
+</body>
+</html>
